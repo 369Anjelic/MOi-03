@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 MOi - Kaspar Bot + Installation Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #3987b8;
+            --black: #3e4447;
+            --light-gray: #f4f5f5;
+            --white: #ffffff;
+            --accent: #ff6b6b;
+            --success: #4CAF50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* LOGIN */
+        #loginScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--blue) 0%, #2a5a8f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        #loginScreen.hidden {
+            display: none;
+        }
+
+        .login-box {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-box h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-box .subtitle {
+            color: #777;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: inherit;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(57,135,184,0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--blue), #2a5a8f);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(57,135,184,0.3);
+        }
+
+        /* MAIN APP */
+        .app {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            height: 100vh;
+        }
+
+        .app.hidden {
+            display: none;
+        }
+
+        .sidebar {
+            background: var(--light-gray);
+            padding: 2rem;
+            overflow-y: auto;
+            border-right: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar h2 {
+            color: var(--blue);
+            font-size: 1.3rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--blue);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .card strong {
+            display: block;
+            color: var(--blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .logout-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: auto;
+        }
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--blue), #2a5a8f);
+            color: white;
+            padding: 1.5rem 2rem;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            padding: 1rem 2rem;
+            gap: 0.5rem;
+            border-bottom: 1px solid #ddd;
+            flex-wrap: wrap;
+            overflow-x: auto;
+            background: white;
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            color: var(--blue);
+            border-bottom-color: var(--blue);
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .msg {
+            display: flex;
+            gap: 0.8rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg.bot {
+            justify-content: flex-start;
+        }
+
+        .msg.user {
+            justify-content: flex-end;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .msg.bot .avatar {
+            background: var(--light-gray);
+        }
+
+        .content {
+            max-width: 70%;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        .msg.bot .content {
+            background: var(--light-gray);
+            color: var(--black);
+        }
+
+        .msg.user .content {
+            background: var(--blue);
+            color: white;
+        }
+
+        .code {
+            background: #2d2d2d;
+            color: #0f0;
+            padding: 0.8rem;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+            margin: 0.4rem 0;
+            white-space: pre-wrap;
+        }
+
+        .step {
+            background: #f5f5f5;
+            padding: 0.8rem;
+            border-left: 4px solid var(--success);
+            margin: 0.3rem 0;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .input-area {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #ddd;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .textarea {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: none;
+            min-height: 44px;
+        }
+
+        .textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+        }
+
+        .send-btn {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .send-btn:hover {
+            background: #2a5a8f;
+        }
+
+        @media (max-width: 768px) {
+            .app {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            .content {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN -->
+    <div id="loginScreen">
+        <div class="login-box">
+            <h1>🤖 MOi</h1>
+            <p class="subtitle">Der Kaspar Bot Lehrer<br>+ Installation Guide</p>
+            <input 
+                type="password" 
+                id="pwd" 
+                class="login-input" 
+                placeholder="Passwort..."
+                onkeypress="if(event.key==='Enter') login()"
+            >
+            <button class="login-btn" onclick="login()">Eintreten</button>
+        </div>
+    </div>
+
+    <!-- APP -->
+    <div id="app" class="app hidden">
+        <div class="sidebar">
+            <div>
+                <h2>🤖 MOi</h2>
+            </div>
+
+            <div class="card">
+                <strong>📚 5 Lernmodi:</strong>
+                💡 Die Idee<br>
+                🛠️ Der Aufbau<br>
+                📥 Installation<br>
+                🔧 Android Build<br>
+                🚀 Zu Vercel
+            </div>
+
+            <div class="card">
+                <strong>✨ Features:</strong>
+                ✅ Kaspar Bot Story<br>
+                ✅ Alle Install Steps<br>
+                ✅ Flutter Guide<br>
+                ✅ APK Building<br>
+                ✅ Vercel Deploy
+            </div>
+
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="chat-area">
+            <div class="header">
+                <h1>🤖 MOi - Komplett Guide</h1>
+                <p>Kaspar Bot + Android Installation + Vercel Deploy</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="setTab('idea')">💡 Idee</button>
+                <button class="tab-btn" onclick="setTab('build')">🛠️ Aufbau</button>
+                <button class="tab-btn" onclick="setTab('install')">📥 Installation</button>
+                <button class="tab-btn" onclick="setTab('android')">🔧 Android Build</button>
+                <button class="tab-btn" onclick="setTab('vercel')">🚀 Zu Vercel</button>
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+            <div class="input-area">
+                <textarea 
+                    class="textarea" 
+                    id="input"
+                    placeholder="Frag mich über Installation..."
+                    onkeypress="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"
+                ></textarea>
+                <button class="send-btn" onclick="send()">→</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const pwd = "unwritten-2026";
+        let tab = "idea";
+
+        function login() {
+            if (document.getElementById('pwd').value === pwd) {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('app').classList.remove('hidden');
+                setTab('idea');
+            } else {
+                alert('❌ Falsches Passwort!');
+            }
+        }
+
+        function logout() {
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('app').classList.add('hidden');
+            document.getElementById('pwd').value = '';
+        }
+
+        function setTab(t) {
+            tab = t;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const msgs = document.getElementById('messages');
+            msgs.innerHTML = '';
+
+            let content = '';
+            
+            if (t === 'idea') {
+                content = `<strong>💡 DIE IDEE - Wie alles begann</strong><br><br>
+Kaspar Hauser. 1828. Nürnberg.<br>
+Ein Mann ohne Vergangenheit.<br>
+"Wer bin ich?" - Diese zentrale Frage<br>
+wurde zur Inspiration für MOi.<br><br>
+<strong>Das Ziel:</strong><br>
+Ein Bot mit echtem Charakter.<br>
+Der über sich selbst nachdenkt.<br>
+Philosophisch. Präzise. Weise.`;
+            } else if (t === 'build') {
+                content = `<strong>🛠️ DER AUFBAU - 5 Schichten</strong><br><br>
+<div class="step"><strong>1. KERNEL</strong><br>Persönlichkeit & Identität von Kaspar</div>
+<div class="step"><strong>2. KNOWLEDGE BASE</strong><br>Erinnerungen, Träume, das Pferd</div>
+<div class="step"><strong>3. INTERFACE</strong><br>Material Design 3 UI</div>
+<div class="step"><strong>4. LOGIC</strong><br>Smart Response Engine (7 Trigger)</div>
+<div class="step"><strong>5. DEPLOYMENT</strong><br>Flutter → APK → Vercel</div>`;
+            } else if (t === 'install') {
+                content = `<strong>📥 INSTALLATION - 6 SCHRITTE</strong><br><br>
+<div class="step"><strong>SCHRITT 1: Flutter SDK</strong><br>
+📥 Download: https://flutter.dev<br>
+📂 Entpacken & zu PATH hinzufügen<br>
+✅ Test: flutter --version</div>
+
+<div class="step"><strong>SCHRITT 2: Android SDK</strong><br>
+📦 Android Studio installieren<br>
+📱 SDK Platform 23 & 34<br>
+✅ flutter doctor</div>
+
+<div class="step"><strong>SCHRITT 3: VS Code Setup</strong><br>
+📝 VS Code installieren<br>
+🔧 Flutter Extension<br>
+✅ Dart Extension (auto)</div>
+
+<div class="step"><strong>SCHRITT 4: Git</strong><br>
+⬇️ https://git-scm.com<br>
+📦 Installieren<br>
+✅ Test: git --version</div>
+
+<div class="step"><strong>SCHRITT 5: Handy vorbereiten</strong><br>
+📱 USB Kabel anschließen<br>
+⚙️ Developer Mode aktivieren<br>
+🔓 USB Debugging einschalten</div>
+
+<div class="step"><strong>SCHRITT 6: Projekt erstellen</strong><br>
+💻 flutter create moi_android_app<br>
+📁 cd moi_android_app<br>
+✅ Fertig!</div>`;
+            } else if (t === 'android') {
+                content = `<strong>🔧 ANDROID BUILD - APK ERSTELLEN</strong><br><br>
+<div class="step"><strong>SCHRITT 1: Dateien kopieren</strong><br>
+✅ 6 Flutter Code Dateien<br>
+✅ 4 Android Config Dateien<br>
+✅ pubspec.yaml ersetzen</div>
+
+<div class="step"><strong>SCHRITT 2: Dependencies</strong><br>
+<code class="code">flutter pub get</code>
+Wartet 1-2 Minuten...</div>
+
+<div class="step"><strong>SCHRITT 3: Test auf Handy</strong><br>
+<code class="code">flutter run</code>
+App öffnet sich!<br>
+Login: unwritten-2026</div>
+
+<div class="step"><strong>SCHRITT 4: APK bauen</strong><br>
+<code class="code">flutter build apk --release</code>
+Wartet 2-5 Minuten...</div>
+
+<div class="step"><strong>SCHRITT 5: APK Location</strong><br>
+📁 build/app/outputs/apk/release/<br>
+📦 app-release.apk (~45MB)</div>
+
+<div class="step"><strong>SCHRITT 6: Installation</strong><br>
+📱 APK auf Handy kopieren<br>
+📲 Installation starten<br>
+✅ App öffnen → DONE!</div>
+
+<div class="step"><strong>KOMPATIBILITÄT:</strong><br>
+✅ Android 6.0 (API 23) - 2015<br>
+✅ Bis Android 14+ (API 34) - 2024<br>
+✅ ALLE Handys unterstützt!</div>`;
+            } else if (t === 'vercel') {
+                content = `<strong>🚀 ZU VERCEL DEPLOYEN - 5 SCHRITTE</strong><br><br>
+<div class="step"><strong>SCHRITT 1: GitHub Account</strong><br>
+🌐 https://github.com<br>
+📝 Sign Up<br>
+✅ Email bestätigen</div>
+
+<div class="step"><strong>SCHRITT 2: GitHub Repository</strong><br>
+➕ New Repository<br>
+📛 Name: moi-android-app<br>
+🔓 PUBLIC (WICHTIG!)<br>
+📜 License: MIT<br>
+✅ Create</div>
+
+<div class="step"><strong>SCHRITT 3: Code zu GitHub</strong><br>
+<code class="code">cd moi_android_app
+git init
+git remote add origin https://github.com/USERNAME/moi-android-app.git
+git add .
+git commit -m "Initial: MOi Android App"
+git push -u origin main</code></div>
+
+<div class="step"><strong>SCHRITT 4: Vercel Account</strong><br>
+🌐 https://vercel.com<br>
+📝 Sign Up (mit GitHub)<br>
+✅ Authorize</div>
+
+<div class="step"><strong>SCHRITT 5: Deploy zu Vercel</strong><br>
+➕ Add New → Project<br>
+🔗 Wähle: moi-android-app<br>
+▶️ Click: Deploy<br>
+⏳ Wartet 1-2 Minuten<br>
+✅ LIVE! https://moi-android-app.vercel.app</div>
+
+<div class="step"><strong>SCHRITT 6: GitHub Releases</strong><br>
+📦 Releases erstellen<br>
+📤 APK hochladen<br>
+🔗 Download Link teilen</div>
+
+<div class="step"><strong>FINAL URLS:</strong><br>
+🌐 Vercel: https://moi-android-app.vercel.app<br>
+📂 GitHub: https://github.com/USERNAME/moi-android-app<br>
+⬇️ Download: GitHub Releases</div>`;
+            }
+
+            const div = document.createElement('div');
+            div.className = 'msg bot';
+            div.innerHTML = `
+                <div class="avatar">🤖</div>
+                <div class="content">${content}</div>
+            `;
+            msgs.appendChild(div);
+        }
+
+        function send() {
+            const input = document.getElementById('input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const msgs = document.getElementById('messages');
+            
+            // User message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'msg user';
+            userDiv.innerHTML = `<div class="content">${text}</div><div class="avatar">👤</div>`;
+            msgs.appendChild(userDiv);
+
+            input.value = '';
+
+            setTimeout(() => {
+                const response = reply(text);
+                const botDiv = document.createElement('div');
+                botDiv.className = 'msg bot';
+                botDiv.innerHTML = `
+                    <div class="avatar">🤖</div>
+                    <div class="content"><strong>MOi:</strong> ${response}</div>
+                `;
+                msgs.appendChild(botDiv);
+                msgs.scrollTop = msgs.scrollHeight;
+            }, 400);
+
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        function reply(q) {
+            const lower = q.toLowerCase();
+
+            if (lower.includes('flutter')) {
+                return `Flutter ist das Framework für diese Android App.<br><br>
+📥 Download: https://flutter.dev/docs/get-started/install<br>
+📂 Zu PATH hinzufügen<br>
+✅ Test: flutter --version<br><br>
+Braucht Dart (wird auto installiert).<br>
+Danach: Android SDK einrichten.`;
+            }
+
+            if (lower.includes('android')) {
+                return `Android SDK ist essentiell.<br><br>
+1️⃣ Android Studio von https://developer.android.com/studio<br>
+2️⃣ SDK Platform 23 (Android 6.0) & 34 (Android 14+) installieren<br>
+3️⃣ Handy: Developer Mode + USB Debugging<br>
+4️⃣ flutter doctor zum Überprüfen`;
+            }
+
+            if (lower.includes('apk') || lower.includes('build')) {
+                return `APK bauen - 3 Commands:<br><br>
+<code class="code">flutter pub get</code>
+<code class="code">flutter run</code> (Test)<br>
+<code class="code">flutter build apk --release</code><br><br>
+Resultat: ~45MB APK<br>
+Location: build/app/outputs/apk/release/app-release.apk`;
+            }
+
+            if (lower.includes('vercel') || lower.includes('github') || lower.includes('deploy')) {
+                return `Zu Vercel deployen - 5 Schritte:<br><br>
+1. GitHub Repo erstellen (PUBLIC)<br>
+2. Code: git push<br>
+3. Vercel Account<br>
+4. Repo mit Vercel verbinden<br>
+5. Deploy klicken → LIVE!<br><br>
+Final URL: https://moi-android-app.vercel.app`;
+            }
+
+            if (lower.includes('password') || lower.includes('login')) {
+                return `Passwort für MOi:<br><br>
+<code class="code">unwritten-2026</code>`;
+            }
+
+            if (lower.includes('kaspar')) {
+                return `Kaspar Hauser (1828-1833)<br>
+Ein Mann ohne Vergangenheit in Nürnberg.<br>
+"Wer bin ich?" wurde zur Inspiration für diesen Bot.<br><br>
+MOi verkörpert Kaspar's Charakter:<br>
+✅ Philosophisch<br>
+✅ Präzise<br>
+✅ Verwundert<br>
+✅ Weise`;
+            }
+
+            return `Ich kenne alles über:<br>
+✅ Flutter SDK Installation<br>
+✅ Android Setup<br>
+✅ APK bauen<br>
+✅ Vercel Deployment<br>
+✅ GitHub Integration<br>
+✅ Kaspar Bot Story<br><br>
+Was willst du wissen?`;
+        }
+    </script>
+</body>
+</html>

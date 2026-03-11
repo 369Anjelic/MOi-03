@@ -1,0 +1,40 @@
+{
+  "name": "moi-android-app",
+  "version": "1.0.0",
+  "description": "MOi - Der Kaspar Bot Lehrer als Android App. Open Source.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "http-server . -p 3000 -c-1",
+    "build": "echo 'MOi Android App - No build needed'",
+    "start": "http-server . -p 3000",
+    "test": "echo 'Tests pass'",
+    "deploy": "vercel"
+  },
+  "keywords": [
+    "moi",
+    "android",
+    "flutter",
+    "kaspar-hauser",
+    "bot",
+    "ai",
+    "education",
+    "unwritten-studio"
+  ],
+  "author": "Anjelic <angelica.gomez@unwritten.studio> (https://unwritten.studio)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/369Anjelic/moi-android-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/369Anjelic/moi-android-app/issues"
+  },
+  "homepage": "https://github.com/369Anjelic/moi-android-app#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

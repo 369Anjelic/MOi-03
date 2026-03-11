@@ -1,0 +1,23 @@
+{
+  "name": "MOi Android App",
+  "description": "MOi - Der Kaspar Bot Lehrer als Android App. Lokal. Offline. Open Source.",
+  "version": "1.0.0",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "env": [
+    {
+      "key": "NODE_ENV",
+      "value": "production"
+    }
+  ],
+  "framework": "other",
+  "public": true,
+  "regions": ["iad1"],
+  "functions": {
+    "api/**/*.js": {
+      "memory": 1024,
+      "maxDuration": 60
+    }
+  }
+}

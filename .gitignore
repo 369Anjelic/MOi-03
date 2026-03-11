@@ -1,0 +1,101 @@
+# Flutter specific
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/android/app/debug/
+/android/app/profile/
+/android/app/release/
+
+# Android
+.gradle/
+*.jks
+*.keystore
+local.properties
+android/.gradle
+android/local.properties
+android/.idea/
+android/app/release/
+android/app/debug/
+
+# iOS (wenn später gebraucht)
+.ios/
+ios/.symlinks/
+ios/Flutter/.last_build_id
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+
+# macOS (wenn später gebraucht)
+macos/Flutter/GeneratedPluginRegistrant.swift
+macos/Flutter/ephemeral
+
+# Compiled files
+*.class
+*.dex
+*.apk
+*.aar
+
+# Java/Kotlin
+*.iml
+*.iws
+*.ipr
+.idea/
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.vscode/
+.DS_Store
+*.swp
+*.swo
+*~
+.sublime-project
+.sublime-workspace
+
+# Node
+node_modules/
+package-lock.json
+yarn.lock
+
+# Misc
+.DS_Store
+.AppleDouble
+.LSOverride
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Generated files
+lib/generated/
+*.g.dart
+*.config.dart
+
+# Build outputs
+dist/
+build/
+out/
+
+# Vercel specific
+.vercel
+.next
+
+# Sensitive
+*.pem
+*.pub
+private_key*
+api_keys*
+secrets*
